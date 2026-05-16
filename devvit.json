@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "mod-copilotai",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "🤖 Open Mod Copilot",
+        "description": "Open the AI moderation dashboard",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/open-dashboard"
+      },
+      {
+        "label": "🤖 Analyze with Mod Copilot",
+        "description": "Run AI analysis on this post",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/analyze-post"
+      },
+      {
+        "label": "🔑 Setup Mod Copilot API Key",
+        "description": "Enter your Claude API key",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/setup-key"
+      }
+    ]
+  },
+  "forms": {
+    "apiKeyForm": "/internal/form/api-key-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onPostSubmit": "/internal/triggers/on-post-submit"
+  },
+  "permissions": {
+    "http": {
+      "domains": ["api.openai.com"]
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "mod_copilotai_dev"
+  }
+}
