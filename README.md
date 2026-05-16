@@ -1,27 +1,35 @@
-## Devvit React Starter
+# Mod Copilot AI
 
-A starter to build web applications on Reddit's developer platform
+AI-powered moderation dashboard for Reddit, built on Devvit.
 
-- [Devvit](https://developers.reddit.com/): A way to build and deploy immersive games on Reddit
-- [Vite](https://vite.dev/): For compiling the webView
-- [React](https://react.dev/): For UI
-- [Hono](https://hono.dev/): For backend logic
-- [Tailwind](https://tailwindcss.com/): For styles
-- [TypeScript](https://www.typescriptlang.org/): For type safety
+Every new post is automatically analyzed against subreddit rules using OpenAI GPT-4o-mini. Violations are scored by confidence, classified by tone, and surfaced in a real-time moderator dashboard — where mods can approve, flag, or remove with one tap.
 
-## Getting Started
+## Features
 
-> Make sure you have Node 22 downloaded on your machine before running!
+- Auto-analysis on every new post via `onPostSubmit` trigger
+- Confidence score (0–100%) with color-coded bar
+- Tone classification: threatening, hateful, deceptive, spam, angry, invasive, clean
+- One-tap mod actions: approve / flag / remove
+- Configurable auto-flag threshold
+- Persistent flagged post queue (Redis sorted sets, 7-day TTL)
 
-1. Run `npm create devvit@latest --template=react`
-2. Go through the installation wizard. You will need to create a Reddit account and connect it to Reddit developers
-3. Copy the command on the success page into your terminal
+## Tech Stack
+
+- [Devvit](https://developers.reddit.com/) — Reddit's developer platform
+- [React](https://react.dev/) + [Tailwind CSS](https://tailwindcss.com/) — Moderator dashboard UI
+- [Hono](https://hono.dev/) — Server-side API routes
+- [OpenAI GPT-4o-mini](https://platform.openai.com/) — AI analysis engine
+- [TypeScript](https://www.typescriptlang.org/) — Type safety
+
+## Setup
+
+1. Install the app on your subreddit
+2. Go to subreddit menu → **Setup Mod Copilot API Key**
+3. Enter your OpenAI API key (get one at platform.openai.com/api-keys)
+4. Open the Mod Copilot dashboard from the subreddit menu
 
 ## Commands
 
-- `npm run dev`: Starts a development server where you can develop your application live on Reddit.
-- `npm run build`: Builds your client and server projects
-- `npm run deploy`: Uploads a new version of your app
-- `npm run launch`: Publishes your app for review
-- `npm run login`: Logs your CLI into Reddit
-- `npm run type-check`: Type checks, lints, and prettifies your app
+- `npm run build` — Build client and server
+- `devvit playtest <subreddit>` — Live development on Reddit
+- `devvit upload` — Upload to Reddit production

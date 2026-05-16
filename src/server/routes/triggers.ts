@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import type { OnAppInstallRequest, OnPostSubmitRequest, TriggerResponse } from '@devvit/web/shared';
 import { reddit, redis } from '@devvit/web/server';
 import { createPost } from '../core/post';
-import { analyzePost } from '../lib/claude';
+import { analyzePost } from '../lib/ai';
 
 export const triggers = new Hono();
 

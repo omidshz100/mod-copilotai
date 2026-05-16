@@ -63,14 +63,14 @@ menu.post('/setup-key', async (c) => {
       name: 'apiKeyForm',
       form: {
         title: '🔑 Mod Copilot Setup',
-        description: 'Enter your Claude API key to enable AI moderation. Get yours free at console.anthropic.com',
+        description: 'Enter your OpenAI API key to enable AI moderation. Get yours at platform.openai.com/api-keys',
         acceptLabel: 'Save',
         fields: [
           {
             type: 'string',
             name: 'apiKey',
-            label: 'Claude API Key',
-            helpText: 'Starts with sk-ant-api03-...',
+            label: 'OpenAI API Key',
+            helpText: 'Starts with sk-...',
             required: true,
             defaultValue: currentKey ? '(already set — paste new key to replace)' : '',
           },

@@ -35,7 +35,7 @@
       },
       {
         "label": "🔑 Setup Mod Copilot API Key",
-        "description": "Enter your Claude API key",
+        "description": "Enter your OpenAI API key",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/setup-key"

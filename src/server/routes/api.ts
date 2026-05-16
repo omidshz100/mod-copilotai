@@ -13,7 +13,7 @@ import type {
   SaveAnalysisRequest,
   SaveAnalysisResponse,
 } from '../../shared/api';
-import { analyzePost } from '../lib/claude';
+import { analyzePost } from '../lib/ai';
 
 export const api = new Hono();
 

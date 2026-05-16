@@ -58,7 +58,7 @@ const Splash = () => {
         Open Dashboard
       </button>
 
-      <p className="text-xs text-gray-600">Powered by Claude AI · Mod Copilot</p>
+      <p className="text-xs text-gray-600">Powered by OpenAI · Mod Copilot</p>
     </div>
   );
 };
